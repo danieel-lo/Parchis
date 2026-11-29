@@ -21,9 +21,12 @@ public class AplicacionCliente {
     }
 
     public void enviarSolicitudUnion(String nombre, String avatar, Color color) {
-        // Formato: UNIRSE|nombre|avatar|COLOR
         String payload = "UNIRSE|" + nombre + "|" + avatar + "|" + color.name();
         socketCliente.enviarMensaje(payload);
+    }
+
+    public void enviarSolicitudListo(String nombre) {
+        socketCliente.enviarMensaje("LISTO|" + nombre);
     }
 
     public void procesarNotificacion(String mensajeCrudo) {
@@ -39,8 +42,14 @@ public class AplicacionCliente {
             List<Jugador> listaActualizada = deserializarListaJugadores(partes[2]);
             control.recibirNotificacionUnion(nombreJugadorUnido, listaActualizada);
 
+        } else if ("PARTIDA_INICIADA".equals(comando) && partes.length >= 2) {
+            control.notificarInicioPartida(partes[1]);
+
         } else if ("ERROR_UNION".equals(comando) && partes.length >= 2) {
             control.notificarErrorUnion(partes[1]);
+        } else if ("SALA_ACTUAL".equals(comando) && partes.length == 2) {
+            List<Jugador> listaActualizada = deserializarListaJugadores(partes[1]);
+            control.recibirNotificacionUnion("", listaActualizada);
         }
     }
 
@@ -53,12 +62,12 @@ public class AplicacionCliente {
         String[] registros = datosLista.split(";");
         for (String reg : registros) {
             String[] campos = reg.split(":");
-            if (campos.length == 4) {
-                String id = campos[0];
-                String nombre = campos[1];
-                String avatar = campos[2];
-                Color color = Color.valueOf(campos[3]);
-                jugadores.add(new Jugador(id, nombre, avatar, color));
+            if (campos.length >= 4) {
+                Jugador j = new Jugador(campos[0], campos[1], campos[2], Color.valueOf(campos[3]));
+                if (campos.length == 5) {
+                    j.setListo(Boolean.parseBoolean(campos[4]));
+                }
+                jugadores.add(j);
             }
         }
         return jugadores;

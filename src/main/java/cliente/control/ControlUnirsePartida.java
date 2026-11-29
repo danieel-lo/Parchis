@@ -19,12 +19,23 @@ public class ControlUnirsePartida {
 
     public void solicitarUnirse(String nombre, String avatar, Color color) {
         this.nombreJugadorLocal = nombre;
+        modelo.setNombreJugadorLocal(nombre);
         appCliente.enviarSolicitudUnion(nombre, avatar, color);
+    }
+
+    public void marcarListo() {
+        if (nombreJugadorLocal != null) {
+            appCliente.enviarSolicitudListo(nombreJugadorLocal);
+        }
     }
 
     public void recibirNotificacionUnion(String nombreJugadorUnido, List<Jugador> listaActualizada) {
         boolean esEsteJugador = nombreJugadorLocal != null && nombreJugadorLocal.equalsIgnoreCase(nombreJugadorUnido);
         modelo.actualizarSala(listaActualizada, esEsteJugador);
+    }
+
+    public void notificarInicioPartida(String primerTurno) {
+        modelo.iniciarPartida(primerTurno);
     }
 
     public void notificarErrorUnion(String mensajeError) {

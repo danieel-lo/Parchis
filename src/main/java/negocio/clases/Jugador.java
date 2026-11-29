@@ -98,5 +98,9 @@ public class Jugador {
         jugadas.add(jugada);
         ultimaFichaMovida = jugada.getFicha();
     }
+    
+    public void setListo(boolean listo) {
+        this.listo = listo;
+    }
 
 }

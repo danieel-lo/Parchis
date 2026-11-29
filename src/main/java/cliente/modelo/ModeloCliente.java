@@ -10,6 +10,8 @@ public class ModeloCliente {
 
     private List<Jugador> listaJugadores;
     private boolean partidaActiva;
+    private String primerJugadorTurno;
+    private String nombreJugadorLocal;
     private String ultimoMensajeError;
     private boolean unionExitosa;
     private final List<IObservadorVista> observadores;
@@ -32,6 +34,14 @@ public class ModeloCliente {
         observadores.remove(obs);
     }
 
+    public void setNombreJugadorLocal(String nombreJugadorLocal) {
+        this.nombreJugadorLocal = nombreJugadorLocal;
+    }
+
+    public String getNombreJugadorLocal() {
+        return nombreJugadorLocal;
+    }
+
     public void actualizarSala(List<Jugador> jugadores, boolean exitoLocal) {
         this.listaJugadores = new ArrayList<>(jugadores);
         this.ultimoMensajeError = null;
@@ -41,13 +51,18 @@ public class ModeloCliente {
         notificarObservadores();
     }
 
+    public void iniciarPartida(String primerJugadorTurno) {
+        this.partidaActiva = true;
+        this.primerJugadorTurno = primerJugadorTurno;
+        notificarObservadores();
+    }
+
     public void registrarError(String mensajeError) {
         this.ultimoMensajeError = mensajeError;
         notificarObservadores();
     }
 
     private void notificarObservadores() {
-        // Copia para evitar ConcurrentModificationException cuando se abre la Sala de Espera
         for (IObservadorVista obs : new ArrayList<>(observadores)) {
             obs.actualizar();
         }
@@ -59,6 +74,10 @@ public class ModeloCliente {
 
     public boolean isPartidaActiva() {
         return partidaActiva;
+    }
+
+    public String getPrimerJugadorTurno() {
+        return primerJugadorTurno;
     }
 
     public String getUltimoMensajeError() {

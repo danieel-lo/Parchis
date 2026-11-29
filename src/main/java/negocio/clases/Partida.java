@@ -367,8 +367,8 @@ public class Partida implements IPartida, SujetoPartida {
         }
         return listaJugadores.stream().noneMatch(j -> j.getColor() == color);
     }
-
-    public JugadorUnidoEvent unirseAPartida(String nombre, String avatar, Color color) {
+    
+    public synchronized JugadorUnidoEvent unirseAPartida(String nombre, String avatar, Color color) {
         if (estadoPartida != EstadoPartida.EN_ESPERA) {
             throw new IllegalStateException("La partida ya ha iniciado o no está disponible.");
         }
@@ -387,4 +387,40 @@ public class Partida implements IPartida, SujetoPartida {
 
         return new JugadorUnidoEvent(nuevoJugador, listaJugadores);
     }
+
+    public synchronized List<negocio.eventos.EventosDominio> marcarJugadorListo(String nombreJugador) {
+        if (estadoPartida != EstadoPartida.EN_ESPERA) {
+            throw new IllegalStateException("La partida ya ha comenzado.");
+        }
+
+        Jugador jugador = listaJugadores.stream()
+                .filter(j -> j.getNombre().equalsIgnoreCase(nombreJugador))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Jugador no encontrado en la sala."));
+
+        jugador.setListo(true);
+
+        List<negocio.eventos.EventosDominio> eventos = new ArrayList<>();
+        eventos.add(new JugadorUnidoEvent(jugador, listaJugadores));
+
+        boolean todosListos = listaJugadores.size() >= 2
+                && listaJugadores.stream().allMatch(Jugador::isListo);
+
+        if (todosListos) {
+            eventos.add(iniciarPartida());
+        }
+
+        return eventos;
+    }
+
+    public negocio.eventos.PartidaIniciadaEvent iniciarPartida() {
+        if (estadoPartida == EstadoPartida.EN_ESPERA && listaJugadores.size() >= 2) {
+            this.estadoPartida = EstadoPartida.EN_CURSO;
+            this.estadoTurno = EstadoTurno.ESPERANDO_TIRO;
+            this.mensajeTurno = "Partida iniciada. Turno de " + jugadorActual.getNombre();
+            return new negocio.eventos.PartidaIniciadaEvent(jugadorActual, listaJugadores);
+        }
+        throw new IllegalStateException("No se cumplen las condiciones para iniciar la partida.");
+    }
+    
 }

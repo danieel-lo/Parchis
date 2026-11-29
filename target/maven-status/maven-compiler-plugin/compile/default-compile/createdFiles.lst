@@ -1,4 +1,6 @@
 cliente\modelo\ModeloCliente.class
+cliente\vista\PantallaSalaEspera$CirculoColorPanel.class
+cliente\vista\PantallaUnirsePartida$1.class
 negocio\Enum\EstadoTurno.class
 negocio\clases\Partida.class
 servidor\eda\BusEventos.class
@@ -10,8 +12,11 @@ negocio\clases\Tablero$1.class
 negocio\clases\Jugada.class
 servidor\interfaces\IPublicadorEventos.class
 negocio\Enum\EstadoPartida.class
+cliente\vista\PantallaUnirsePartida$IconoPerfilPanel.class
 cliente\aplicacion\AplicacionCliente.class
 cliente\vista\PantallaSalaEspera.class
+cliente\vista\PantallaSalaEspera$1.class
+cliente\vista\PantallaSalaEspera$SiluetaVaciaPanel.class
 control\ControladorDado.class
 negocio\interfaces\IPartida.class
 cliente\vista\PantallaUnirsePartida.class
@@ -33,6 +38,8 @@ negocio\eventos\JugadorUnidoEvent.class
 cliente\MainCliente.class
 negocio\clases\Tablero.class
 presentacion\PantallaJuego.class
+cliente\vista\PantallaUnirsePartida$2.class
 negocio\interfaces\ObservadorPartida.class
 negocio\Enum\Color.class
 negocio\interfaces\SujetoPartida.class
+negocio\eventos\PartidaIniciadaEvent.class
