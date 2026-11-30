@@ -4,13 +4,13 @@
  */
 package simulacion;
 
-import control.ControladorDado;
-import control.ControladorFicha;
-import negocio.Enum.Color;
-import negocio.clases.Jugador;
-import negocio.clases.Partida;
-import negocio.interfaces.IPartida;
-import presentacion.PantallaJuego;
+import controlador.ControladorDado;
+import controlador.ControladorFicha;
+import Modelo.Enum.Color;
+import Modelo.clases.Jugador;
+import Modelo.clases.Partida;
+import Modelo.interfaces.IPartida;
+import Vista.PantallaJuego;
 
 /**
  *
