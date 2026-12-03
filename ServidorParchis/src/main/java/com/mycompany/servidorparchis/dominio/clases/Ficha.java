@@ -56,7 +56,8 @@ public class Ficha {
         return estado == EstadoFicha.EN_BASE;
     }
 
-    public void llegarAMeta() {
+    public void llegarAMeta(int posicionMeta) {
+        posicionActual = posicionMeta;
         estado = EstadoFicha.EN_META;
     }
 

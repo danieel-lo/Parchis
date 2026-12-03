@@ -90,6 +90,11 @@ public class Jugador {
         contadorSeisesSeguidos = 0;
     }
 
+    public void reiniciarTurno() {
+        reiniciarContadorSeises();
+        ultimaFichaMovida = null;
+    }
+
     public boolean tienenTresSeises() {
         return contadorSeisesSeguidos == 3;
     }

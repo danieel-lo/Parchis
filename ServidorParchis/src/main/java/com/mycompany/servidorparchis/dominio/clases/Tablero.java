@@ -26,7 +26,7 @@ public class Tablero {
         this.casillas = new ArrayList<>();
         this.pasillosFinales = new EnumMap<>(Color.class);
         //validamos el numero de salida configurado 
-        if(valorSalidaConfigurado < 1 || valorSalidaConfigurado > 6){
+        if (valorSalidaConfigurado < 1 || valorSalidaConfigurado > 6) {
             throw new IllegalArgumentException("El valor de la salida debe de estar entre 1 y 6");
         }
         this.valorSalidaConfigurado = valorSalidaConfigurado;
@@ -210,28 +210,34 @@ public class Tablero {
 
     public boolean hayBarreraEnTrayecto(int posOrigen, int pasos, Color color) {
         List<Casilla> recorrido = consultarCasillas(posOrigen, pasos, color);
-        return recorrido.stream().anyMatch(p -> p.tieneBarreras());
+
+        for (Casilla casilla : recorrido) {
+            if (casilla.getNumero() == posOrigen) {
+                if (casilla.tieneBarreras(color)) {
+                    return true;
+                }
+            } else if (casilla.tieneBarreras()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public boolean esBarreraPropia(int posicion, Color color) {
         if (color == null) {
             return false;
         }
-        Casilla casilla = null;
-        if (posicion >= 1 && posicion <= 68) {
-            casilla = casillas.get(posicion - 1);
-        } else {
-            for (Casilla p : pasillosFinales.get(color)) {
-                if (p.getNumero() == posicion) {
-                    casilla = p;
-                    break;
-                }
-            }
-        }
+        Casilla casilla = obtenerCasilla(posicion);
         if (casilla == null) {
             return false;
         }
-        return casilla.getFichasPresentes().size() == 2 && casilla.getFichasPresentes().stream().allMatch(p -> p.getColor() == color);
+        int contador = 0;
+        for (Ficha ficha : casilla.getFichasPresentes()) {
+            if (ficha.getColor() == color) {
+                contador++;
+            }
+        }
+        return contador >= 2;
     }
 
     public Casilla obtenerCasilla(int numero) {
@@ -239,8 +245,8 @@ public class Tablero {
             return casillas.get(numero - 1);
         }
         for (List<Casilla> pasillo : pasillosFinales.values()) {
-            Casilla encontrada= pasillo.stream().filter(p->p.getNumero()==numero).findFirst().orElse(null);
-            if(encontrada!=null){
+            Casilla encontrada = pasillo.stream().filter(p -> p.getNumero() == numero).findFirst().orElse(null);
+            if (encontrada != null) {
                 return encontrada;
             }
         }

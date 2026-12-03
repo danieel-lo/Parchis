@@ -9,5 +9,5 @@ package com.mycompany.servidorparchis.dominio.enums;
  * @author Jorge
  */
 public enum EstadoPartida {
-    EN_CURSO,FINALIZAR
+    ESPERANDO_JUGADORES,EN_CURSO,FINALIZAR
 }

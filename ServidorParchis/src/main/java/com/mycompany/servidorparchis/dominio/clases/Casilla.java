@@ -63,9 +63,23 @@ public class Casilla {
     }
 
     public boolean tieneBarreras() {
-        for (int i = 0; i < fichasPresentes.size(); i++) {
-            for (int j = i + 1; j < fichasPresentes.size(); j++) {
-                if (fichasPresentes.get(i).getColor() == fichasPresentes.get(j).getColor()) {
+        return tieneBarreras(null);
+    }
+
+    public boolean tieneBarreras(Color colorFichaQueSale) {
+        List<Ficha> fichas = new ArrayList<>(fichasPresentes);
+
+        if (colorFichaQueSale != null) {
+            for (int i = 0; i < fichas.size(); i++) {
+                if (fichas.get(i).getColor() == colorFichaQueSale) {
+                    fichas.remove(i);
+                    break;
+                }
+            }
+        }
+        for (int i = 0; i < fichas.size(); i++) {
+            for (int j = i + 1; j < fichas.size(); j++) {
+                if (fichas.get(i).getColor() == fichas.get(j).getColor()) {
                     return true;
                 }
             }
@@ -74,7 +88,7 @@ public class Casilla {
     }
 
     public boolean estaOcupadaPorRival(Color colorPropio) {
-        return fichasPresentes.stream().anyMatch(p-> p.getColor() != colorPropio);
+        return fichasPresentes.stream().anyMatch(p -> p.getColor() != colorPropio);
     }
 
     public Ficha obtenerFichaRival(Color colorPropio) {
